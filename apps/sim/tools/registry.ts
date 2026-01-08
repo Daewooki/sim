@@ -248,6 +248,7 @@ import {
   githubUpdateProjectTool,
   githubUpdateReleaseTool,
 } from '@/tools/github'
+import { geminiImageTool } from '@/tools/gemini'
 import {
   gitlabCancelPipelineTool,
   gitlabCreateIssueNoteTool,
@@ -1722,6 +1723,7 @@ export const tools: Record<string, ToolConfig> = {
   github_create_project: githubCreateProjectTool,
   github_update_project: githubUpdateProjectTool,
   github_delete_project: githubDeleteProjectTool,
+  gemini_image: geminiImageTool,
   gitlab_list_projects: gitlabListProjectsTool,
   gitlab_get_project: gitlabGetProjectTool,
   gitlab_list_issues: gitlabListIssuesTool,

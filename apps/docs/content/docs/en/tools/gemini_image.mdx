@@ -1,0 +1,217 @@
+---
+title: Gemini Image
+description: Generate high-quality images with Gemini 3 Pro Image
+---
+
+import { BlockInfoCard } from "@/components/ui/block-info-card"
+
+<BlockInfoCard
+  type="gemini_image"
+  color="#4285F4"
+/>
+
+{/* MANUAL-CONTENT-START:intro */}
+[Gemini 3 Pro Image](https://deepmind.google/models/gemini-image/pro/) (also known as Nano Banana Pro) is Google DeepMind's state-of-the-art image generation model designed to tackle the most challenging image generation tasks by incorporating advanced reasoning capabilities. Launched in November 2025, it represents the best model for complex and multi-turn image generation and editing.
+
+With Gemini 3 Pro Image, you can:
+
+- **Generate 4K resolution images**: Create ultra-high resolution images up to 4096px for professional production
+- **Cinematic aspect ratios**: Support for 21:9 ultrawide, perfect for video production and cinematic content
+- **Superior text rendering**: Produce clear, accurate text integrated in images with state-of-the-art quality
+- **Multiple aspect ratios**: Choose from 10 different aspect ratios (1:1, 16:9, 9:16, 21:9, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5)
+- **High-quality outputs**: Generate images at 1K, 2K, or 4K resolution
+- **Professional grade**: Meet resolution standards required for professional production
+- **AI watermarking**: All images include imperceptible SynthID watermarks for AI detection
+
+In Sim, the Gemini Image integration enables your agents to generate professional-grade images programmatically as part of their workflows. This is particularly powerful for:
+
+- **Video production workflows**: Generate cinematic keyframes and storyboards in 21:9 ultrawide format
+- **Content creation**: Produce high-quality visual assets for marketing and social media
+- **Design automation**: Create product mockups and design concepts at production-ready resolutions
+- **Visual storytelling**: Generate detailed scenes and illustrations from textual descriptions
+- **Professional photography**: Create photorealistic images for professional use cases
+
+By connecting Sim with Gemini 3 Pro Image, you can create agents that produce cinema-quality visual content on demand, supporting the full creative workflow from concept to production-ready assets.
+{/* MANUAL-CONTENT-END */}
+
+
+## Usage Instructions
+
+Integrate Gemini Image into the workflow to generate high-quality images up to 4K resolution using Google Gemini 3 Pro Image (Nano Banana Pro). Supports multiple aspect ratios including ultrawide 21:9 for cinematic content.
+
+## Example: Video Director Agent Workflow
+
+Here's a complete example of using Gemini Image to generate cinematic keyframes:
+
+```yaml
+blocks:
+  # 1. Analyze scene description
+  - type: agent
+    id: analyze_scene
+    provider: google
+    model: gemini-2.5-pro
+    prompt: |
+      Analyze this scene and create a detailed description:
+      "A young woman stands in a vintage train station during golden hour"
+
+  # 2. Generate cinematic image prompt
+  - type: agent
+    id: create_prompt
+    model: gpt-4o
+    systemPrompt: |
+      Create a detailed image generation prompt for a cinematic still.
+      Include camera angle, lighting, mood, and style references.
+    prompt: ${analyze_scene.content}
+
+  # 3. Generate 4K 21:9 keyframe
+  - type: gemini_image
+    id: generate_keyframe
+    prompt: ${create_prompt.content}
+    aspectRatio: "21:9"
+    resolution: "4k"
+    apiKey: ${env.GOOGLE_API_KEY}
+
+  # 4. Return result
+  - type: response
+    output:
+      keyframe_url: ${generate_keyframe.imageUrl}
+      dimensions: "${generate_keyframe.width}x${generate_keyframe.height}"
+```
+
+## Tools
+
+### `gemini_image`
+
+Generate high-quality images using Google Gemini 3 Pro Image
+
+#### Input
+
+| Parameter | Type | Required | Description |
+| --------- | ---- | -------- | ----------- |
+| `prompt` | string | Yes | Detailed description of the image to generate |
+| `aspectRatio` | string | No | Aspect ratio: 1:1, 16:9, 9:16, 21:9, 3:2, 2:3, 4:3, 3:4, 5:4, 4:5 (default: 21:9) |
+| `resolution` | string | No | Resolution: 1k, 2k, 4k (default: 4k) |
+| `numberOfImages` | number | No | Number of images to generate (1-4, default: 1) |
+| `temperature` | number | No | Temperature for generation (0.0-2.0, default: 1.0, recommended: 1.0) |
+| `apiKey` | string | Yes | Google AI Studio API key |
+
+#### Output
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `success` | boolean | Operation success status |
+| `output` | object | Generated image data |
+| `output.imageBase64` | string | Base64 encoded image data |
+| `output.imageUrl` | string | Data URL with base64 image |
+| `output.mimeType` | string | Image MIME type |
+| `output.aspectRatio` | string | Aspect ratio used |
+| `output.resolution` | string | Resolution used (1k, 2k, 4k) |
+| `output.width` | number | Image width in pixels |
+| `output.height` | number | Image height in pixels |
+| `output.prompt` | string | Prompt used for generation |
+| `output.model` | string | Model used (gemini-3-pro-image-preview) |
+
+## Aspect Ratios & Resolutions
+
+### Available Aspect Ratios
+
+| Ratio | Use Case | 4K Size |
+|-------|----------|---------|
+| 21:9 | Cinematic/Ultrawide | 4096 × 1755 |
+| 16:9 | Widescreen | 4096 × 2304 |
+| 9:16 | Portrait | 2304 × 4096 |
+| 1:1 | Square | 4096 × 4096 |
+| 3:2 | Classic | 4096 × 2731 |
+| 2:3 | Portrait Classic | 2731 × 4096 |
+| 4:3 | Standard | 4096 × 3072 |
+| 3:4 | Portrait Standard | 3072 × 4096 |
+| 5:4 | Large Format | 4096 × 3277 |
+| 4:5 | Social Media | 3277 × 4096 |
+
+### Resolution Options
+
+- **1K**: 1024px base resolution
+- **2K**: 2048px base resolution
+- **4K**: 4096px base resolution (recommended for professional use)
+
+## API Key Setup
+
+1. Visit [Google AI Studio](https://aistudio.google.com/apikey)
+2. Create or select a project
+3. Generate an API key
+4. Add the key to your Sim environment variables as `GOOGLE_API_KEY`
+
+## Best Practices
+
+### Prompt Writing
+
+For best results, use detailed prompts that include:
+- Camera angle (e.g., "medium close-up", "wide shot")
+- Lighting description (e.g., "golden hour backlight", "soft studio lighting")
+- Mood and atmosphere (e.g., "nostalgic", "dramatic")
+- Style references (e.g., "shot on 35mm film", "Wes Anderson aesthetic")
+- Specific details about subjects and setting
+
+Example:
+```
+Cinematic still, medium close-up shot of a young woman in a vintage
+train station during golden hour, warm natural backlight creating
+nostalgic atmosphere, shot on 35mm film with shallow depth of field,
+Wes Anderson color palette, symmetrical composition, 21:9 ultrawide
+```
+
+### Temperature Settings
+
+- **1.0** (recommended): Balanced creativity and coherence
+- **0.8**: More conservative, less variation
+- **1.2-1.5**: More creative interpretation
+
+Note: Google recommends keeping temperature at 1.0 for optimal results. Lower temperatures can cause performance degradation and repetitive outputs.
+
+## Use Cases
+
+### 1. Video Production Storyboarding
+
+Generate cinematic keyframes in 21:9 ultrawide format for film and video production workflows.
+
+### 2. Marketing Assets
+
+Create high-resolution images for advertisements, social media, and promotional materials.
+
+### 3. Product Design
+
+Generate product mockups and design concepts at production-ready resolutions.
+
+### 4. Educational Content
+
+Illustrate complex concepts with detailed, accurate visual representations.
+
+### 5. Professional Photography
+
+Create photorealistic images for stock photography and commercial use.
+
+## Pricing
+
+Gemini 3 Pro Image pricing (as of January 2026):
+- Approximately **$0.039 per image** at 4K resolution
+- Based on output tokens (each image ≈ 1290 tokens at $30/1M tokens)
+
+## Limitations
+
+- Maximum 4 images per request
+- Model currently in preview (gemini-3-pro-image-preview)
+- All generated images include SynthID watermarks
+- Custom aspect ratios beyond the 10 predefined options are not supported
+
+## Notes
+
+- Category: `tools`
+- Type: `gemini_image`
+- Model: `gemini-3-pro-image-preview`
+- Knowledge cutoff: January 2025
+
+## References
+
+- [Gemini 3 Pro Image - Google DeepMind](https://deepmind.google/models/gemini-image/pro/)
+- [Image generation with Gemini API](https://ai.google.dev/gemini-api/docs/image-generation)
+- [Nano Banana Pro announcement](https://blog.google/technology/ai/nano-banana-pro/)

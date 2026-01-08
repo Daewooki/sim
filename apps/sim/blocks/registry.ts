@@ -27,6 +27,7 @@ import { ExaBlock } from '@/blocks/blocks/exa'
 import { FileBlock } from '@/blocks/blocks/file'
 import { FirecrawlBlock } from '@/blocks/blocks/firecrawl'
 import { FunctionBlock } from '@/blocks/blocks/function'
+import { GeminiImageBlock } from '@/blocks/blocks/gemini_image'
 import { GenericWebhookBlock } from '@/blocks/blocks/generic_webhook'
 import { GitHubBlock } from '@/blocks/blocks/github'
 import { GitLabBlock } from '@/blocks/blocks/gitlab'
@@ -169,6 +170,7 @@ export const registry: Record<string, BlockConfig> = {
   file: FileBlock,
   firecrawl: FirecrawlBlock,
   function: FunctionBlock,
+  gemini_image: GeminiImageBlock,
   generic_webhook: GenericWebhookBlock,
   github: GitHubBlock,
   gitlab: GitLabBlock,
